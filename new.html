@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Website UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f9fafb;color:#111827;}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 10%;
+  background:#111827;
+  color:white;
+  position:sticky;
+  top:0;
+}
+
+.logo{font-size:24px;font-weight:600;color:#06b6d4;}
+nav a{
+  margin:0 15px;
+  text-decoration:none;
+  color:white;
+  font-weight:400;
+}
+nav a:hover{color:#06b6d4;}
+
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:80px 10%;
+}
+.hero-text{max-width:500px;}
+.hero h1{font-size:42px;margin-bottom:20px;color:#4f46e5;}
+.hero p{margin-bottom:20px;}
+.btn{
+  padding:12px 25px;
+  border:none;
+  background:#4f46e5;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+.btn:hover{background:#4338ca;}
+.hero img{width:400px;border-radius:10px;}
+
+.section{padding:60px 10%;text-align:center;}
+.section h2{margin-bottom:30px;font-size:30px;}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.about{display:flex;gap:40px;align-items:center;}
+.about img{width:350px;border-radius:10px;}
+
+footer{
+  background:#111827;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+@media(max-width:768px){
+  .hero{flex-direction:column;text-align:center;}
+  .about{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TechNexa</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Build Modern Websites</h1>
+    <p>Create fast, responsive and beautiful websites easily.</p>
+    <button class="btn">Get Started</button>
+  </div>
+  <img src="https://source.unsplash.com/400x300/?website" alt="hero">
+</section>
+
+<section class="section">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card"><h3>Web Design</h3><p>Modern UI/UX designs.</p></div>
+    <div class="card"><h3>Development</h3><p>Fast and secure coding.</p></div>
+    <div class="card"><h3>SEO</h3><p>Boost your rankings.</p></div>
+  </div>
+</section>
+
+<section class="section about">
+  <img src="https://source.unsplash.com/400x300/?team" alt="about">
+  <div>
+    <h2>About Us</h2>
+    <p>We build professional and scalable websites for businesses.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Contact Us</h2>
+  <p>Email: contact@technexa.com</p>
+</section>
+
+<footer>
+  <p>© 2026 TechNexa. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
