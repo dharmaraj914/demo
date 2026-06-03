@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://source.unsplash.com https://images.unsplash.com; frame-ancestors 'none';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Modern Website UI</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" crossorigin="anonymous">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
 body{background:#f9fafb;color:#111827;}
@@ -85,10 +87,10 @@ footer{
 <header>
   <div class="logo">TechNexa</div>
   <nav>
-    <a href="#">Home</a>
-    <a href="#">Services</a>
-    <a href="#">About</a>
-    <a href="#">Contact</a>
+    <a href="#" rel="noopener noreferrer">Home</a>
+    <a href="#" rel="noopener noreferrer">Services</a>
+    <a href="#" rel="noopener noreferrer">About</a>
+    <a href="#" rel="noopener noreferrer">Contact</a>
   </nav>
 </header>
 
@@ -98,7 +100,7 @@ footer{
     <p>Create fast, responsive and beautiful websites easily.</p>
     <button class="btn">Get Started</button>
   </div>
-  <img src="https://source.unsplash.com/400x300/?website" alt="hero">
+  <img src="https://source.unsplash.com/400x300/?website" alt="hero" referrerpolicy="no-referrer">
 </section>
 
 <section class="section">
@@ -111,7 +113,7 @@ footer{
 </section>
 
 <section class="section about">
-  <img src="https://source.unsplash.com/400x300/?team" alt="about">
+  <img src="https://source.unsplash.com/400x300/?team" alt="about" referrerpolicy="no-referrer">
   <div>
     <h2>About Us</h2>
     <p>We build professional and scalable websites for businesses.</p>
@@ -120,7 +122,7 @@ footer{
 
 <section class="section">
   <h2>Contact Us</h2>
-  <p>Email: contact@technexa.com</p>
+  <p>Email: &#99;&#111;&#110;&#116;&#97;&#99;&#116;&#64;&#116;&#101;&#99;&#104;&#110;&#101;&#120;&#97;&#46;&#99;&#111;&#109;</p>
 </section>
 
 <footer>
