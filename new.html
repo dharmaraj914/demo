@@ -74,6 +74,19 @@ footer{
   padding:20px;
 }
 
+.form-group{margin-bottom:15px;text-align:left;max-width:400px;margin-left:auto;margin-right:auto;}
+.form-group input,.form-group textarea{
+  width:100%;padding:10px;border:1px solid #d1d5db;border-radius:6px;
+  font-family:'Poppins',sans-serif;font-size:14px;
+}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:#4f46e5;}
+.form-group textarea{min-height:100px;resize:vertical;}
+.error-msg{color:#dc2626;font-size:12px;margin-top:4px;display:block;}
+.form-status{margin-top:12px;font-size:14px;}
+img[data-error="true"]{
+  min-height:200px;color:#6b7280;font-size:14px;
+}
+
 @media(max-width:768px){
   .hero{flex-direction:column;text-align:center;}
   .about{flex-direction:column;}
@@ -85,23 +98,24 @@ footer{
 <header>
   <div class="logo">TechNexa</div>
   <nav>
-    <a href="#">Home</a>
-    <a href="#">Services</a>
-    <a href="#">About</a>
-    <a href="#">Contact</a>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
-<section class="hero">
+<section id="home" class="hero">
   <div class="hero-text">
     <h1>Build Modern Websites</h1>
     <p>Create fast, responsive and beautiful websites easily.</p>
-    <button class="btn">Get Started</button>
+    <button class="btn" id="getStartedBtn">Get Started</button>
   </div>
-  <img src="https://source.unsplash.com/400x300/?website" alt="hero">
+  <img src="https://source.unsplash.com/400x300/?website" alt="hero"
+       onerror="this.onerror=null;this.src='';this.alt='Hero image unavailable';this.style.background='#e5e7eb';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center';this.setAttribute('data-error','true');">
 </section>
 
-<section class="section">
+<section id="services" class="section">
   <h2>Our Services</h2>
   <div class="cards">
     <div class="card"><h3>Web Design</h3><p>Modern UI/UX designs.</p></div>
@@ -110,22 +124,167 @@ footer{
   </div>
 </section>
 
-<section class="section about">
-  <img src="https://source.unsplash.com/400x300/?team" alt="about">
+<section id="about" class="section about">
+  <img src="https://source.unsplash.com/400x300/?team" alt="about"
+       onerror="this.onerror=null;this.src='';this.alt='About image unavailable';this.style.background='#e5e7eb';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center';this.setAttribute('data-error','true');">
   <div>
     <h2>About Us</h2>
     <p>We build professional and scalable websites for businesses.</p>
   </div>
 </section>
 
-<section class="section">
+<section id="contact" class="section">
   <h2>Contact Us</h2>
-  <p>Email: contact@technexa.com</p>
+  <form id="contactForm" novalidate>
+    <div class="form-group">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <span class="error-msg" id="nameError"></span>
+    </div>
+    <div class="form-group">
+      <input type="email" id="email" placeholder="Your Email" required>
+      <span class="error-msg" id="emailError"></span>
+    </div>
+    <div class="form-group">
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <span class="error-msg" id="messageError"></span>
+    </div>
+    <button type="submit" class="btn">Send Message</button>
+    <p class="form-status" id="formStatus"></p>
+  </form>
 </section>
 
 <footer>
-  <p>© 2026 TechNexa. All rights reserved.</p>
+  <p>&copy; 2026 TechNexa. All rights reserved.</p>
 </footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── Global error handlers ── */
+  window.onerror = function (msg, source, lineno, colno, error) {
+    console.error("Uncaught error:", { msg: msg, source: source, lineno: lineno, colno: colno, error: error });
+    return false;
+  };
+
+  window.addEventListener("unhandledrejection", function (event) {
+    console.error("Unhandled promise rejection:", event.reason);
+  });
+
+  /* ── Smooth-scroll navigation with target validation ── */
+  document.querySelectorAll("nav a[href^='#']").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      var targetId = this.getAttribute("href").substring(1);
+      var target = document.getElementById(targetId);
+      if (!target) {
+        console.warn("Navigation target not found: #" + targetId);
+        return;
+      }
+      try {
+        target.scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        console.error("Scroll failed, falling back:", err);
+        window.location.hash = targetId;
+      }
+    });
+  });
+
+  /* ── "Get Started" button handler ── */
+  var getStartedBtn = document.getElementById("getStartedBtn");
+  if (getStartedBtn) {
+    getStartedBtn.addEventListener("click", function () {
+      var services = document.getElementById("services");
+      if (!services) {
+        console.error("Services section not found");
+        return;
+      }
+      try {
+        services.scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        console.error("Scroll to services failed:", err);
+        window.location.hash = "services";
+      }
+    });
+  } else {
+    console.error("Get Started button not found in DOM");
+  }
+
+  /* ── Contact form with validation & error feedback ── */
+  var contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearFormErrors();
+
+      var nameVal = document.getElementById("name").value.trim();
+      var emailVal = document.getElementById("email").value.trim();
+      var msgVal = document.getElementById("message").value.trim();
+      var valid = true;
+
+      if (!nameVal) {
+        showFieldError("nameError", "Name is required.");
+        valid = false;
+      }
+      if (!emailVal) {
+        showFieldError("emailError", "Email is required.");
+        valid = false;
+      } else if (!isValidEmail(emailVal)) {
+        showFieldError("emailError", "Please enter a valid email address.");
+        valid = false;
+      }
+      if (!msgVal) {
+        showFieldError("messageError", "Message is required.");
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      setFormStatus("Sending…", "#4f46e5");
+
+      try {
+        // Simulate async submission; replace with real fetch() call when backend is available
+        setTimeout(function () {
+          setFormStatus("Message sent! We'll get back to you soon.", "#16a34a");
+          contactForm.reset();
+        }, 800);
+      } catch (err) {
+        console.error("Form submission error:", err);
+        setFormStatus("Something went wrong. Please try again.", "#dc2626");
+      }
+    });
+  } else {
+    console.error("Contact form not found in DOM");
+  }
+
+  function showFieldError(id, msg) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.textContent = msg;
+    } else {
+      console.error("Error element not found:", id);
+    }
+  }
+
+  function clearFormErrors() {
+    var errors = document.querySelectorAll(".error-msg");
+    errors.forEach(function (el) { el.textContent = ""; });
+    setFormStatus("", "");
+  }
+
+  function setFormStatus(msg, color) {
+    var el = document.getElementById("formStatus");
+    if (el) {
+      el.textContent = msg;
+      el.style.color = color;
+    }
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+})();
+</script>
 
 </body>
 </html>
