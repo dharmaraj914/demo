@@ -5,84 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Modern Website UI</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/utilities.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
-body{background:#f9fafb;color:#111827;}
+/* Page-specific styles — reference shared tokens and utilities above */
+body { background: var(--color-light); color: var(--color-text); }
 
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:20px 10%;
-  background:#111827;
-  color:white;
-  position:sticky;
-  top:0;
+header {
+  padding: var(--spacing-md) var(--container-padding);
+  background: var(--color-dark);
+  color: var(--color-white);
+  position: sticky;
+  top: 0;
 }
 
-.logo{font-size:24px;font-weight:600;color:#06b6d4;}
-nav a{
-  margin:0 15px;
-  text-decoration:none;
-  color:white;
-  font-weight:400;
+.logo { font-size: var(--font-size-md); font-weight: 600; color: var(--color-accent); }
+nav a {
+  margin: 0 var(--spacing-sm);
+  text-decoration: none;
+  color: var(--color-white);
+  font-weight: 400;
 }
-nav a:hover{color:#06b6d4;}
+nav a:hover { color: var(--color-accent); }
 
-.hero{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:80px 10%;
-}
-.hero-text{max-width:500px;}
-.hero h1{font-size:42px;margin-bottom:20px;color:#4f46e5;}
-.hero p{margin-bottom:20px;}
-.btn{
-  padding:12px 25px;
-  border:none;
-  background:#4f46e5;
-  color:white;
-  border-radius:6px;
-  cursor:pointer;
-}
-.btn:hover{background:#4338ca;}
-.hero img{width:400px;border-radius:10px;}
+.hero { padding: var(--spacing-3xl) var(--container-padding); }
+.hero-text { max-width: 500px; }
+.hero h1 { font-size: var(--font-size-xl); margin-bottom: var(--spacing-md); color: var(--color-primary); }
+.hero p { margin-bottom: var(--spacing-md); }
+.hero img { width: 400px; }
 
-.section{padding:60px 10%;text-align:center;}
-.section h2{margin-bottom:30px;font-size:30px;}
+.about { gap: var(--spacing-xl); }
+.about img { width: 350px; }
 
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:20px;
-}
-.card{
-  background:white;
-  padding:20px;
-  border-radius:10px;
-  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+footer {
+  background: var(--color-dark);
+  color: var(--color-white);
+  text-align: center;
+  padding: var(--spacing-md);
 }
 
-.about{display:flex;gap:40px;align-items:center;}
-.about img{width:350px;border-radius:10px;}
-
-footer{
-  background:#111827;
-  color:white;
-  text-align:center;
-  padding:20px;
-}
-
-@media(max-width:768px){
-  .hero{flex-direction:column;text-align:center;}
-  .about{flex-direction:column;}
+@media (max-width: 768px) {
+  .hero { text-align: center; }
 }
 </style>
 </head>
 <body>
 
-<header>
+<header class="flex-between">
   <div class="logo">TechNexa</div>
   <nav>
     <a href="#">Home</a>
@@ -92,13 +61,13 @@ footer{
   </nav>
 </header>
 
-<section class="hero">
+<section class="hero flex-between responsive-stack">
   <div class="hero-text">
     <h1>Build Modern Websites</h1>
     <p>Create fast, responsive and beautiful websites easily.</p>
     <button class="btn">Get Started</button>
   </div>
-  <img src="https://source.unsplash.com/400x300/?website" alt="hero">
+  <img class="img-rounded" src="https://source.unsplash.com/400x300/?website" alt="hero">
 </section>
 
 <section class="section">
@@ -110,8 +79,8 @@ footer{
   </div>
 </section>
 
-<section class="section about">
-  <img src="https://source.unsplash.com/400x300/?team" alt="about">
+<section class="section about flex-center responsive-stack">
+  <img class="img-rounded" src="https://source.unsplash.com/400x300/?team" alt="about">
   <div>
     <h2>About Us</h2>
     <p>We build professional and scalable websites for businesses.</p>
@@ -124,7 +93,7 @@ footer{
 </section>
 
 <footer>
-  <p>© 2026 TechNexa. All rights reserved.</p>
+  <p>&copy; 2026 TechNexa. All rights reserved.</p>
 </footer>
 
 </body>
