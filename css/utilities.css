@@ -1,0 +1,77 @@
+/* Shared utility classes — reusable layout, component, and element patterns */
+
+/* ---- Reset ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+/* ---- Layout utilities ---- */
+.flex-center {
+  display: flex;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.container-pad {
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+/* ---- Section utility ---- */
+.section {
+  padding: var(--spacing-2xl) var(--container-padding);
+  text-align: center;
+}
+
+.section h2 {
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--font-size-lg);
+}
+
+/* ---- Card grid ---- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.card {
+  background: var(--color-white);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---- Button ---- */
+.btn {
+  padding: 12px 25px;
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--color-primary-hover);
+}
+
+/* ---- Rounded image ---- */
+.img-rounded {
+  border-radius: var(--radius-md);
+}
+
+/* ---- Responsive stacking ---- */
+@media (max-width: 768px) {
+  .responsive-stack {
+    flex-direction: column;
+  }
+}

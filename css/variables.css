@@ -1,0 +1,35 @@
+/* Design tokens — single source of truth for colors, spacing, radii, and typography */
+:root {
+  /* Colors */
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-accent: #06b6d4;
+  --color-dark: #111827;
+  --color-light: #f9fafb;
+  --color-white: #ffffff;
+  --color-text: #111827;
+
+  /* Spacing */
+  --spacing-xs: 10px;
+  --spacing-sm: 15px;
+  --spacing-md: 20px;
+  --spacing-lg: 30px;
+  --spacing-xl: 40px;
+  --spacing-2xl: 60px;
+  --spacing-3xl: 80px;
+  --container-padding: 10%;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  /* Shadows */
+  --shadow-card: 0 5px 15px rgba(0, 0, 0, 0.05);
+
+  /* Typography */
+  --font-family: 'Poppins', sans-serif;
+  --font-size-sm: 16px;
+  --font-size-md: 24px;
+  --font-size-lg: 30px;
+  --font-size-xl: 42px;
+}
